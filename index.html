@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="cs">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Tvořím přehledné weby, které se stanou vaší profesionální vizitkou.">
+    <meta name="keywords" content="web, tvorba webu, seo, analytika">
+    <title>Lenka Šebelková | Webová tvorba</title>
+    <!-- Favicon -->
+    <link href="assets/images/favicon.png" rel="shortcut icon">
+    <!-- CSS -->
+    <link href="assets/plugins/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/plugins/glightbox/glightbox.min.css" rel="stylesheet">
+    <link href="assets/plugins/scrollcue/scrollcue.css" rel="stylesheet">
+    <link href="assets/plugins/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link href="assets/css/theme.css" rel="stylesheet">
+    <!-- Fonts/Icons -->
+    <link href="assets/plugins/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/plugins/fontawesome/css/all.css" rel="stylesheet">
+    <link href="assets/plugins/themify/themify-icons.css" rel="stylesheet">
+    <style>
+        .header-logo h5 {
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .hero-bg-custom {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('assets/images/hero_bg_custom.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 0;
+        }
+
+        /* Custom Olive Theme Overrides */
+        .text-olive {
+            color: #8F9779;
+        }
+
+        .bg-olive-light {
+            background-color: rgba(143, 151, 121, 0.1);
+        }
+
+        /* Set global container width to 80% */
+        @media (min-width: 1400px) {
+
+            .container,
+            .container-lg,
+            .container-md,
+            .container-sm,
+            .container-xl,
+            .container-xxl {
+                max-width: 80% !important;
+            }
+        }
+
+        /* Also ensure it looks good on slightly smaller screens, maybe just use standard max-width % */
+        .container {
+            max-width: 80% !important;
+        }
+
+        /* Custom Buttons */
+        .button-teal {
+            background-image: linear-gradient(45deg, #007990, #6CE5C0);
+            background-size: 200% auto;
+            color: #fff;
+            border: none;
+            transition: 0.5s;
+            border-radius: 6px !important;
+            /* Softer rounding */
+            padding-left: 50px;
+            /* Longer width */
+            padding-right: 50px;
+            /* Longer width */
+        }
+
+        .button-teal:hover {
+            background-position: right center;
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(0, 121, 144, 0.4);
+        }
+    </style>
+</head>
+
+<body class="bg-gray" data-preloader="light">
+
+    <!-- Header -->
+    <div class="header transparent-dark">
+        <div class="container-fluid px-xxl-5">
+            <!-- Logo -->
+            <div class="header-logo">
+                <h5 class="uppercase">LŠ</h5>
+            </div>
+            <!-- Menu -->
+            <div class="header-menu nav-link-hover-line">
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link" href="#uvod">Úvod</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sluzby">Služby</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#spoluprace">Spolupráce</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#o-mne">O mně</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kontakt">Kontakt</a></li>
+                </ul>
+            </div>
+            <!-- Extras -->
+            <div class="header-extra ms-4">
+                <ul class="list-inline-lg">
+                    <li><a href="mailto:l.sebelkova@gmail.com"><i class="bi bi-envelope"></i></a></li>
+                </ul>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle">
+                <span></span>
+            </button>
+        </div>
+    </div>
+    <!-- end Header -->
+
+    <main>
+
+        <!-- Hero section -->
+        <div id="uvod" class="section-spacing">
+            <div class="container pt-5">
+                <div class="row g-4">
+                    <div class="col-12 col-xxl-10 offset-xxl-1">
+                        <h1 class="display-1 display-lg font-family-poppins fw-semi-bold uppercase">
+                            <span class="text-gradient-5">Přehledný web,</span>
+                            <span class="d-block stroke-text fw-bold text-end">vaše vizitka.</span>
+                        </h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-3 px-md-4 px-xxl-5">
+            <div class="position-relative img-mask-1 overflow-hidden" style="min-height: 600px;">
+                <!-- BG Image -->
+                <div class="hero-bg-custom"></div>
+                <div class="section-spacing-xl bg-gradient-5 bg-opacity-10" style="position: relative; z-index: 2;">
+                    <div class="py-lg-4 py-xl-5"></div>
+                </div>
+            </div>
+        </div>
+        <!-- end Hero section -->
+
+        <!-- Intro / Why Me Section -->
+        <div class="section-spacing">
+            <div class="container">
+                <div class="row g-5 align-items-center">
+                    <div class="col-12 col-lg-4">
+                        <div class="circle-text">
+                            <svg viewBox="0 0 200 200" class="circle-svg rotating">
+                                <path id="textPath" d="M 85,0 A 85,85 0 0 1 -85,0 A 85,85 0 0 1 85,0"
+                                    transform="translate(100,100)" fill="none" stroke="rgba(28, 30, 32, 0.1)"
+                                    stroke-width="10"></path>
+                                <text text-anchor="start">
+                                    <textPath xlink:href="#textPath" textLength="300%">Webdesign - SEO - Analytika -
+                                        Konzultace -</textPath>
+                                </text>
+                            </svg>
+                            <div class="circle-text-inner icon-4xl text-gradient-5">
+                                <i class="bi bi-stars"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-8">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="d-inline-block">
+                                <p class="h6 uppercase text-spacing-1 text-muted">Proč se mnou spolupracovat?</p>
+                            </div>
+                        </div>
+                        <h2 class="display-6 fw-normal">Pomohu vám vytvořit web, který bude přehledný, hezký a přinese
+                            vám cenná data.</h2>
+                        <p class="mt-4 text-dark-70">
+                            <strong>Chcete mít profesionální webovou vizitku?</strong><br>
+                            Nechcete řešit technické detaily? Oceníte lidský a srozumitelný přístup?
+                        </p>
+                        <a class="button button-lg button-teal button-rounded button-hover-slide mt-4" href="#kontakt">
+                            <span data-text="Nezávazná konzultace">Nezávazná konzultace</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services section -->
+        <div id="sluzby" class="container">
+            <div class="mb-5 text-center">
+                <h2 class="display-5 fw-medium">Mé služby</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <!-- Services box 1 -->
+                <div class="col-12 col-lg-4">
+                    <div class="bg-gradient-1 bg-opacity-10 p-4 p-md-5 border-radius-1 backdrop-filter-blur h-100"
+                        data-cue="slideInUp">
+                        <div class="mb-4 icon-4xl">
+                            <i class="bi bi-laptop text-gradient-1"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-dark">Web na míru</h4>
+                            <p class="text-dark-70">Web, který je přehledný, funkční a reprezentuje vaše podnikání.
+                                Úprava struktury, designu, hosting i zabezpečení.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Services box 2 -->
+                <div class="col-12 col-lg-4">
+                    <div class="bg-gradient-2 bg-opacity-10 p-4 p-md-5 border-radius-1 backdrop-filter-blur h-100"
+                        data-cue="slideInUp">
+                        <div class="mb-4 icon-4xl">
+                            <i class="bi bi-tools text-gradient-2"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-dark">Úpravy webu</h4>
+                            <p class="text-dark-70">Když web máte, ale necítíte, že funguje. Zpřehlednění struktury,
+                                úprava textů a zlepšení použitelnosti.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Services box 3 -->
+                <div class="col-12 col-lg-4">
+                    <div class="bg-gradient-5 bg-opacity-10 p-4 p-md-5 border-radius-1 backdrop-filter-blur h-100"
+                        data-cue="slideInUp">
+                        <div class="mb-4 icon-4xl">
+                            <i class="bi bi-graph-up text-gradient-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-dark">SEO a Analytika</h4>
+                            <p class="text-dark-70">Abyste věděli, jak si váš web stojí. GA4, GTM, přehled dat a
+                                doporučení ke zlepšení.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end Services section -->
+
+        <!-- Sliding Text Spacer -->
+        <div class="swiper sliding-text mt-5 pt-5 opacity-20">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <h2 class="display-1 font-family-poppins fw-semi-bold uppercase stroke-text mb-0">Webdesign - SEO -
+                        Analytika</h2>
+                </div>
+                <div class="swiper-slide">
+                    <h2 class="display-1 font-family-poppins fw-semi-bold uppercase stroke-text mb-0">Webdesign - SEO -
+                        Analytika</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- Process section -->
+        <div id="spoluprace" class="section-spacing">
+            <div class="container">
+                <h2 class="display-5 fw-medium mb-5 text-center">Jak probíhá spolupráce?</h2>
+                <div class="bg-gradient-1 bg-opacity-10 p-4 p-md-5 border-radius-1 backdrop-filter-blur"
+                    data-cue="slideInUp">
+                    <div class="row g-4">
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="h2 fw-normal mb-3"><span class="text-gradient-1">01.</span></div>
+                            <h4 class="text-dark">Konzultace</h4>
+                            <p class="text-dark-70">Krátká nezávazná konzultace pro ujasnění cílů.</p>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="h2 fw-normal mb-3"><span class="text-gradient-1">02.</span></div>
+                            <h4 class="text-dark">Návrh řešení</h4>
+                            <p class="text-dark-70">Návrh struktury a řešení webu na míru.</p>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="h2 fw-normal mb-3"><span class="text-gradient-1">03.</span></div>
+                            <h4 class="text-dark">Realizace</h4>
+                            <p class="text-dark-70">Samotná tvorba nebo úprava webu.</p>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-3">
+                            <div class="h2 fw-normal mb-3"><span class="text-gradient-1">04.</span></div>
+                            <h4 class="text-dark">Měření</h4>
+                            <p class="text-dark-70">Nastavení analytiky a předání webu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end Process section -->
+
+        <!-- About Me section (Photo + Text) -->
+        <div id="o-mne" class="section-spacing">
+            <div class="container">
+                <div class="row align-items-center custom-row">
+                    <div class="col-12 col-lg-6 custom-col">
+                        <div class="p-4 bg-white shadow-lg border-radius-1 position-relative"
+                            style="max-width: 80%; margin: 0 auto;">
+                            <img class="border-radius-1" src="FOTKY/Lenka Šebelková I.jpg" alt="Lenka Šebelková"
+                                style="width: 100%; height: auto;">
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 custom-col">
+                        <h2 class="display-6 fw-normal">O mně</h2>
+                        <div class="d-flex align-items-center mt-4" data-cue="slideInRight">
+                            <div class="icon-3xl text-gradient-5 pe-4"> <i class="bi bi-check-circle"></i> </div>
+                            <p>Tvořím weby, ve kterých se lidé neztrácejí. Přehledné, funkční a rychlé.</p>
+                        </div>
+                        <div class="d-flex align-items-center mt-3" data-cue="slideInRight">
+                            <div class="icon-3xl text-gradient-5 pe-4"> <i class="bi bi-check-circle"></i> </div>
+                            <p>Zakládám si na vzájemné důvěře a srozumitelné komunikaci.</p>
+                        </div>
+                        <p class="mt-4 fst-italic">Nevymýšlím složitosti – hledám jednoduché a funkční řešení.</p>
+                        <a class="button button-lg button-teal button-rounded button-hover-slide mt-4 mt-lg-5"
+                            href="#kontakt">
+                            <span data-text="Napište mi">Napište mi</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end About section -->
+
+        <!-- Reference Section -->
+        <div id="reference" class="section-spacing-sm bg-light">
+            <div class="container text-center">
+                <h2 class="font-family-tertiary mb-4">Reference</h2>
+                <p class="lead text-muted">Sekce reference se připravuje.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div id="kontakt" class="bg-dark">
+            <div class="section-spacing-sm">
+                <div class="container">
+                    <div class="row g-4 g-lg-5">
+                        <div class="col-12 col-lg-4">
+                            <h2 class="uppercase letter-spacing-1">Kontakt</h2>
+                            <p>Napište mi pár slov o tom, co potřebujete vyřešit. Ozvu se a domluvíme další kroky.</p>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <h6 class="sm-heading">Email:</h6>
+                            <h3><a href="mailto:l.sebelkova@gmail.com" class="text-white">l.sebelkova@gmail.com</a></h3>
+                        </div>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <h6 class="sm-heading">Telefon:</h6>
+                            <h3><a href="tel:+420775013671" class="text-white">+420 775 013 671</a></h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <hr class="hr-diagonal">
+                <div class="py-4">
+                    <div class="row g-2">
+                        <div class="col-12 text-center">
+                            <p>&copy; 2024 Lenka Šebelková. Všechna práva vyhrazena.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- end Footer -->
+
+    </main>
+
+    <!-- Cursors -->
+    <div class="cursors">
+        <div class="cursor-inner"></div>
+    </div>
+    <div class="bg-lines-3 bg-lines-animated">
+        <div class="line-1"></div>
+        <div class="line-2"></div>
+        <div class="line-3"></div>
+    </div>
+    <div class="scrolltotop icon-lg">
+        <i class="bi bi-arrow-up-short"></i>
+    </div>
+
+    <!-- JavaScripts -->
+    <script src="assets/plugins/jquery.min.js"></script>
+    <script src="assets/plugins/plugins.js"></script>
+    <script src="assets/js/functions.js"></script>
+</body>
+
+</html>
