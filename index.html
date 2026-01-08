@@ -17,18 +17,25 @@
     <link href="assets/css/theme.css" rel="stylesheet">
     <!-- Fonts/Icons -->
     <link href="assets/plugins/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-    <link href="assets/plugins/fontawesome/css/all.css" rel="stylesheet">
-    <link href="assets/plugins/themify/themify-icons.css" rel="stylesheet">
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oooh+Baby&display=swap');
+
+        @media (min-width: 768px) {
+            .header-logo {
+                margin-left: 95px;
+            }
+        }
+
         .header-logo h5 {
-            border: 2px solid currentColor;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 2.5rem;
+            font-family: "Oooh Baby", cursive;
+            font-weight: 400;
+            margin: 0;
+            line-height: 1;
+            text-transform: none;
         }
 
         .hero-bg-custom {
@@ -53,8 +60,8 @@
             background-color: rgba(143, 151, 121, 0.1);
         }
 
-        /* Set global container width to 80% */
-        @media (min-width: 1400px) {
+        /* Set container width to 80% only on large screens to avoid narrow content on mobile */
+        @media (min-width: 992px) {
 
             .container,
             .container-lg,
@@ -64,11 +71,6 @@
             .container-xxl {
                 max-width: 80% !important;
             }
-        }
-
-        /* Also ensure it looks good on slightly smaller screens, maybe just use standard max-width % */
-        .container {
-            max-width: 80% !important;
         }
 
         /* Custom Buttons */
@@ -91,6 +93,76 @@
             color: #fff;
             box-shadow: 0 5px 15px rgba(0, 121, 144, 0.4);
         }
+
+        @media (min-width: 992px) {
+            .service-box-shift {
+                padding-left: 100px !important;
+            }
+        }
+
+
+        /* Mobile-first: Logo adjustments */
+        .header-logo h5 {
+            font-size: 2rem;
+            /* Smaller on mobile */
+        }
+
+        @media (min-width: 768px) {
+            .header-logo {
+                margin-left: 95px;
+            }
+
+            .header-logo h5 {
+                font-size: 2.5rem;
+                /* Original size on tablet+ */
+            }
+
+            .circle-text {
+                max-width: 300px !important;
+            }
+        }
+
+        /* Tablet adjustments */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .service-box-shift {
+                padding-left: 50px !important;
+                /* Less padding on tablets */
+            }
+        }
+
+        /* Desktop and larger */
+        @media (min-width: 992px) {
+            .service-box-shift {
+                padding-left: 100px !important;
+            }
+        }
+
+        /* Mobile button adjustments */
+        @media (max-width: 767px) {
+            .button-teal {
+                padding-left: 30px !important;
+                padding-right: 30px !important;
+            }
+
+            .circle-text {
+                max-width: 250px !important;
+                /* Smaller on mobile */
+            }
+        }
+
+        /* 4K and ultra-wide screens */
+        @media (min-width: 2560px) {
+
+            .container,
+            .container-lg,
+            .container-md,
+            .container-sm,
+            .container-xl,
+            .container-xxl {
+                max-width: 1920px !important;
+                /* Cap width on 4K */
+            }
+        }
     </style>
 </head>
 
@@ -101,7 +173,7 @@
         <div class="container-fluid px-xxl-5">
             <!-- Logo -->
             <div class="header-logo">
-                <h5 class="uppercase">LŠ</h5>
+                <h5><i class="bi bi-stars text-gradient-5 me-2"></i>Lumi</h5>
             </div>
             <!-- Menu -->
             <div class="header-menu nav-link-hover-line">
@@ -163,10 +235,16 @@
                             <svg viewBox="0 0 200 200" class="circle-svg rotating">
                                 <path id="textPath" d="M 85,0 A 85,85 0 0 1 -85,0 A 85,85 0 0 1 85,0"
                                     transform="translate(100,100)" fill="none" stroke="rgba(28, 30, 32, 0.1)"
-                                    stroke-width="10"></path>
-                                <text text-anchor="start">
-                                    <textPath xlink:href="#textPath" textLength="300%">Webdesign - SEO - Analytika -
-                                        Konzultace -</textPath>
+                                    stroke-width="12" stroke-dasharray="25 3"></path>
+                            </svg>
+                            <svg viewBox="0 0 200 200" class="circle-svg"
+                                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                                <path id="staticTextPath" d="M 85,0 A 85,85 0 0 1 -85,0 A 85,85 0 0 1 85,0"
+                                    transform="translate(100,100)" fill="none" stroke="none"></path>
+                                <text text-anchor="start"
+                                    style="font-size: 14px; font-weight: 600; text-transform: uppercase;">
+                                    <textPath xlink:href="#staticTextPath" startOffset="50%">Design - Analytika -
+                                        Konzultace</textPath>
                                 </text>
                             </svg>
                             <div class="circle-text-inner icon-4xl text-gradient-5">
@@ -175,10 +253,8 @@
                         </div>
                     </div>
                     <div class="col-12 col-lg-8">
-                        <div class="d-flex align-items-center mb-4">
-                            <div class="d-inline-block">
-                                <p class="h6 uppercase text-spacing-1 text-muted">Proč se mnou spolupracovat?</p>
-                            </div>
+                        <div class="mb-4">
+                            <h2 class="display-5 fw-medium">Proč se mnou spolupracovat?</h2>
                         </div>
                         <h2 class="display-6 fw-normal">Pomohu vám vytvořit web, který bude přehledný, hezký a přinese
                             vám cenná data.</h2>
@@ -202,43 +278,74 @@
             <div class="row g-4 justify-content-center">
                 <!-- Services box 1 -->
                 <div class="col-12 col-lg-4">
-                    <div class="bg-gradient-1 bg-opacity-10 p-4 p-md-5 border-radius-1 backdrop-filter-blur h-100"
+                    <div class="bg-gradient-1 bg-opacity-10 p-4 p-md-5 service-box-shift border-radius-1 backdrop-filter-blur h-100"
                         data-cue="slideInUp">
                         <div class="mb-4 icon-4xl">
                             <i class="bi bi-laptop text-gradient-1"></i>
                         </div>
                         <div>
                             <h4 class="text-dark">Web na míru</h4>
-                            <p class="text-dark-70">Web, který je přehledný, funkční a reprezentuje vaše podnikání.
-                                Úprava struktury, designu, hosting i zabezpečení.</p>
+                            <p class="text-dark-70 mb-3">Web, který reprezentuje vaše podnikání.</p>
+                            <ul class="list-unstyled text-dark-70">
+                                <li class="mb-1"><i class="bi bi-check text-gradient-1 me-3 fw-bold"></i>návrh struktury
+                                    a obsahu</li>
+                                <li class="mb-1"><i class="bi bi-check text-gradient-1 me-3 fw-bold"></i>čistý design
+                                    dle vašich potřeb</li>
+                                <li class="mb-1"><i class="bi bi-check text-gradient-1 me-3 fw-bold"></i>výběr barev a
+                                    fontů</li>
+                                <li class="mb-1"><i class="bi bi-check text-gradient-1 me-3 fw-bold"></i>tvorba, hosting
+                                    a zabezpečení</li>
+                                <li class="mb-1"><i class="bi bi-check text-gradient-1 me-3 fw-bold"></i>SEO, správa a
+                                    cookies lišta</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
                 <!-- Services box 2 -->
                 <div class="col-12 col-lg-4">
-                    <div class="bg-gradient-2 bg-opacity-10 p-4 p-md-5 border-radius-1 backdrop-filter-blur h-100"
+                    <div class="bg-gradient-2 bg-opacity-10 p-4 p-md-5 service-box-shift border-radius-1 backdrop-filter-blur h-100"
                         data-cue="slideInUp">
                         <div class="mb-4 icon-4xl">
                             <i class="bi bi-tools text-gradient-2"></i>
                         </div>
                         <div>
                             <h4 class="text-dark">Úpravy webu</h4>
-                            <p class="text-dark-70">Když web máte, ale necítíte, že funguje. Zpřehlednění struktury,
-                                úprava textů a zlepšení použitelnosti.</p>
+                            <p class="text-dark-70 mb-3">Když web máte, ale necítíte, že funguje.</p>
+                            <ul class="list-unstyled text-dark-70">
+                                <li class="mb-1"><i class="bi bi-check text-gradient-2 me-3 fw-bold"></i>zpřehlednění
+                                    struktury</li>
+                                <li class="mb-1"><i class="bi bi-check text-gradient-2 me-3 fw-bold"></i>úprava textů
+                                </li>
+                                <li class="mb-1"><i class="bi bi-check text-gradient-2 me-3 fw-bold"></i>zlepšení
+                                    použitelnosti</li>
+                                <li class="mb-1"><i class="bi bi-check text-gradient-2 me-3 fw-bold"></i>kontrola SEO a
+                                    indexace</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
                 <!-- Services box 3 -->
                 <div class="col-12 col-lg-4">
-                    <div class="bg-gradient-5 bg-opacity-10 p-4 p-md-5 border-radius-1 backdrop-filter-blur h-100"
+                    <div class="bg-gradient-5 bg-opacity-10 p-4 p-md-5 service-box-shift border-radius-1 backdrop-filter-blur h-100"
                         data-cue="slideInUp">
                         <div class="mb-4 icon-4xl">
                             <i class="bi bi-graph-up text-gradient-5"></i>
                         </div>
                         <div>
                             <h4 class="text-dark">SEO a Analytika</h4>
-                            <p class="text-dark-70">Abyste věděli, jak si váš web stojí. GA4, GTM, přehled dat a
-                                doporučení ke zlepšení.</p>
+                            <p class="text-dark-70 mb-3">Abyste věděli, jak si váš web stojí.</p>
+                            <ul class="list-unstyled text-dark-70">
+                                <li class="mb-1"><i class="bi bi-check text-gradient-5 me-3 fw-bold"></i>nastavení
+                                    Google Analytics 4</li>
+                                <li class="mb-1"><i class="bi bi-check text-gradient-5 me-3 fw-bold"></i>instalace
+                                    správce značek</li>
+                                <li class="mb-1"><i class="bi bi-check text-gradient-5 me-3 fw-bold"></i>základní
+                                    přehled dat</li>
+                                <li class="mb-1"><i class="bi bi-check text-gradient-5 me-3 fw-bold"></i>nastavení
+                                    Search Console</li>
+                                <li class="mb-1"><i class="bi bi-check text-gradient-5 me-3 fw-bold"></i>doporučení ke
+                                    zlepšení</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -299,13 +406,13 @@
                 <div class="row align-items-center custom-row">
                     <div class="col-12 col-lg-6 custom-col">
                         <div class="p-4 bg-white shadow-lg border-radius-1 position-relative"
-                            style="max-width: 80%; margin: 0 auto;">
+                            style="max-width: 65%; margin: 0 auto;">
                             <img class="border-radius-1" src="FOTKY/Lenka Šebelková I.jpg" alt="Lenka Šebelková"
                                 style="width: 100%; height: auto;">
                         </div>
                     </div>
                     <div class="col-12 col-lg-6 custom-col">
-                        <h2 class="display-6 fw-normal">O mně</h2>
+                        <h2 class="display-5 fw-medium">O mně</h2>
                         <div class="d-flex align-items-center mt-4" data-cue="slideInRight">
                             <div class="icon-3xl text-gradient-5 pe-4"> <i class="bi bi-check-circle"></i> </div>
                             <p>Tvořím weby, ve kterých se lidé neztrácejí. Přehledné, funkční a rychlé.</p>
@@ -314,7 +421,10 @@
                             <div class="icon-3xl text-gradient-5 pe-4"> <i class="bi bi-check-circle"></i> </div>
                             <p>Zakládám si na vzájemné důvěře a srozumitelné komunikaci.</p>
                         </div>
-                        <p class="mt-4 fst-italic">Nevymýšlím složitosti – hledám jednoduché a funkční řešení.</p>
+                        <div class="d-flex align-items-center mt-3" data-cue="slideInRight">
+                            <div class="icon-3xl text-gradient-5 pe-4"> <i class="bi bi-check-circle"></i> </div>
+                            <p>Nevymýšlím složitosti – hledám jednoduché a funkční řešení.</p>
+                        </div>
                         <a class="button button-lg button-teal button-rounded button-hover-slide mt-4 mt-lg-5"
                             href="#kontakt">
                             <span data-text="Napište mi">Napište mi</span>
@@ -326,39 +436,65 @@
         <!-- end About section -->
 
         <!-- Reference Section -->
-        <div id="reference" class="section-spacing-sm bg-light">
+        <div id="reference" class="section-spacing-sm bg-gray">
             <div class="container text-center">
-                <h2 class="font-family-tertiary mb-4">Reference</h2>
+                <h2 class="display-5 fw-medium">Reference</h2>
                 <p class="lead text-muted">Sekce reference se připravuje.</p>
             </div>
         </div>
 
         <!-- Footer -->
-        <div id="kontakt" class="bg-dark">
-            <div class="section-spacing-sm">
-                <div class="container">
-                    <div class="row g-4 g-lg-5">
-                        <div class="col-12 col-lg-4">
-                            <h2 class="uppercase letter-spacing-1">Kontakt</h2>
-                            <p>Napište mi pár slov o tom, co potřebujete vyřešit. Ozvu se a domluvíme další kroky.</p>
+        <div id="kontakt" class="bg-gradient-1 bg-opacity-10 border-top"
+            style="padding-top: 60px; padding-bottom: 30px;">
+            <div class="container pb-5">
+                <div class="row g-4 justify-content-between align-items-center">
+                    <div class="col-12 col-lg-5">
+                        <div class="mb-4">
+                            <h5 class="font-family-dancing-script display-6 mb-0 text-dark"
+                                style="font-family: 'Oooh Baby', cursive; font-size: 3rem;">
+                                <i class="bi bi-stars text-gradient-5 me-2"></i>Lumi
+                            </h5>
                         </div>
-                        <div class="col-12 col-md-6 col-lg-4">
-                            <h6 class="sm-heading">Email:</h6>
-                            <h3><a href="mailto:l.sebelkova@gmail.com" class="text-white">l.sebelkova@gmail.com</a></h3>
-                        </div>
-                        <div class="col-12 col-md-6 col-lg-4">
-                            <h6 class="sm-heading">Telefon:</h6>
-                            <h3><a href="tel:+420775013671" class="text-white">+420 775 013 671</a></h3>
+                        <h2 class="display-6 fw-medium mb-3 text-dark">Pojďme společně vytvořit web, který dává smysl.
+                        </h2>
+                        <p class="text-dark-70">Napište mi pár slov o tom, co potřebujete vyřešit. Ozvu se vám a
+                            domluvíme další kroky.</p>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <div class="bg-gray p-4 p-md-5 border-radius-1">
+                            <div class="row g-4">
+                                <div class="col-12 col-md-6">
+                                    <h6 class="sm-heading text-muted mb-2">Email:</h6>
+                                    <h5 class="mb-0"><a href="mailto:l.sebelkova@gmail.com"
+                                            class="text-dark text-gradient-5-hover transition-smooth">l.sebelkova@gmail.com</a>
+                                    </h5>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <h6 class="sm-heading text-muted mb-2">Telefon:</h6>
+                                    <h5 class="mb-0"><a href="tel:+420775013671"
+                                            class="text-dark text-gradient-5-hover transition-smooth">+420 775 013
+                                            671</a></h5>
+                                </div>
+                                <div class="col-12">
+                                    <h6 class="sm-heading text-muted mb-2">Kontaktní osoba:</h6>
+                                    <h5 class="text-dark mb-0">Lenka Šebelková</h5>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <hr class="opacity-10">
+                                    <p class="small text-muted mb-0">Ráda si s vámi domluvím nezávaznou online
+                                        konzultaci.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="container">
-                <hr class="hr-diagonal">
-                <div class="py-4">
-                    <div class="row g-2">
+            <div class="container mt-4">
+                <div class="pt-4 border-top">
+                    <div class="row align-items-center">
                         <div class="col-12 text-center">
-                            <p>&copy; 2024 Lenka Šebelková. Všechna práva vyhrazena.</p>
+                            <p class="small text-muted mb-0">&copy; 2026 Lumi. Všechna práva
+                                vyhrazena.</p>
                         </div>
                     </div>
                 </div>
@@ -372,11 +508,7 @@
     <div class="cursors">
         <div class="cursor-inner"></div>
     </div>
-    <div class="bg-lines-3 bg-lines-animated">
-        <div class="line-1"></div>
-        <div class="line-2"></div>
-        <div class="line-3"></div>
-    </div>
+
     <div class="scrolltotop icon-lg">
         <i class="bi bi-arrow-up-short"></i>
     </div>
