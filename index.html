@@ -8,7 +8,7 @@
     <meta name="keywords" content="web, tvorba webu, seo, analytika">
     <title>Lenka Šebelková | Webová tvorba</title>
     <!-- Favicon -->
-    <link href="assets/images/favicon.png" rel="shortcut icon">
+    <link href="assets/images/favicon_stars.png" rel="shortcut icon">
     <!-- CSS -->
     <link href="assets/plugins/bootstrap/bootstrap.min.css" rel="stylesheet">
     <link href="assets/plugins/glightbox/glightbox.min.css" rel="stylesheet">
@@ -161,6 +161,141 @@
             .container-xxl {
                 max-width: 1920px !important;
                 /* Cap width on 4K */
+            }
+        }
+
+        /* Cookie Consent Banner */
+        .cookie-consent {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 400px;
+            max-width: calc(100vw - 40px);
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            padding: 25px;
+            border-radius: 12px;
+            z-index: 9999;
+            transform: translateX(150%);
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .cookie-consent.show {
+            transform: translateX(0);
+        }
+
+        .cookie-consent-content {
+            text-align: left;
+        }
+
+        .cookie-consent h4 {
+            color: #1c1e20;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .cookie-consent p {
+            color: #6c757d;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .cookie-consent-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn-cookie {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .btn-cookie.btn-primary {
+            background-image: linear-gradient(45deg, #007990, #6CE5C0);
+            color: white;
+        }
+
+        .btn-cookie.btn-primary:hover {
+            box-shadow: 0 5px 15px rgba(0, 121, 144, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-cookie.btn-secondary {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .btn-cookie.btn-secondary:hover {
+            background: #dee2e6;
+        }
+
+        @media (max-width: 767px) {
+            .cookie-consent {
+                bottom: 10px;
+                right: 10px;
+                left: 10px;
+                width: auto;
+                max-width: none;
+            }
+        }
+
+        /* Cookie Settings Floating Button */
+        .cookie-settings-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-image: linear-gradient(45deg, #007990, #6CE5C0);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 121, 144, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            z-index: 9998;
+            transition: all 0.3s ease;
+        }
+
+        .cookie-settings-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 121, 144, 0.5);
+        }
+
+        .cookie-settings-btn.hidden {
+            display: none;
+        }
+
+        @media (max-width: 767px) {
+            .cookie-settings-btn {
+                bottom: 15px;
+                right: 15px;
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+            }
+        }
+
+        /* Scroll to Top Button - moved higher to avoid cookie button overlap */
+        .scrolltotop {
+            bottom: 90px !important;
+        }
+
+        @media (max-width: 767px) {
+            .scrolltotop {
+                bottom: 80px !important;
             }
         }
     </style>
@@ -493,7 +628,8 @@
                     <div class="row align-items-center">
                         <div class="col-12 text-center">
                             <p class="small text-muted mb-0">&copy; 2026 Lumi. Všechna práva
-                                vyhrazena.</p>
+                                vyhrazena. | <a href="ochrana-osobnich-udaju.html"
+                                    class="text-muted text-decoration-underline">Ochrana osobních údajů</a></p>
                         </div>
                     </div>
                 </div>
@@ -516,6 +652,128 @@
     <script src="assets/plugins/jquery.min.js"></script>
     <script src="assets/plugins/plugins.js"></script>
     <script src="assets/js/functions.js"></script>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-consent" class="cookie-consent">
+        <div class="cookie-consent-content">
+            <h4>Cookies & Analytika</h4>
+            <p>Tento web používá soubory cookies k lepšímu uživatelkému zážitku a analýze návštěvnosti. Pomozte mi web
+                zlepšovat.</p>
+            <div class="cookie-consent-buttons">
+                <button id="cookie-essential" class="btn-cookie btn-secondary">Jen nezbytné</button>
+                <button id="cookie-accept" class="btn-cookie btn-primary">Povolit vše</button>
+                <button id="cookie-reject" class="btn-cookie btn-secondary">Odmítnout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Floating Button -->
+    <button id="cookie-settings-btn" class="cookie-settings-btn hidden" title="Nastavení cookies">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <!-- Main cookie circle with bite -->
+            <path
+                d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1.7 0 3.3-.4 4.7-1.2.4-.2.6-.6.6-1 0-.2-.1-.4-.2-.6-.3-.4-.4-.9-.4-1.4 0-1.4 1.1-2.5 2.5-2.5.5 0 1 .1 1.4.4.2.1.4.2.6.2.4 0 .8-.2 1-.6.8-1.4 1.2-3 1.2-4.7C22 6.5 17.5 2 12 2z" />
+            <!-- Bite mark -->
+            <path d="M19 8c-1.7 0-3-1.3-3-3s1.3-3 3-3" />
+            <!-- Cookie crumbs/chips -->
+            <circle cx="8" cy="8" r="0.8" fill="currentColor" />
+            <circle cx="12" cy="10" r="0.8" fill="currentColor" />
+            <circle cx="9" cy="13" r="0.8" fill="currentColor" />
+            <circle cx="14" cy="15" r="0.8" fill="currentColor" />
+            <circle cx="7" cy="16" r="0.8" fill="currentColor" />
+        </svg>
+    </button>
+
+    <!-- Cookie Consent Script -->
+    <script>
+        (function () {
+            const CONSENT_KEY = 'cookie_consent';
+            const banner = document.getElementById('cookie-consent');
+            const settingsBtn = document.getElementById('cookie-settings-btn');
+            const GA_MEASUREMENT_ID = 'G-XXXXXXXXXX'; // Replace with your actual GA4 Measurement ID
+
+            // Check if user has already made a choice
+            function checkConsent() {
+                const consent = localStorage.getItem(CONSENT_KEY);
+                if (consent === null) {
+                    // Show banner after a short delay
+                    setTimeout(() => {
+                        banner.classList.add('show');
+                    }, 1000);
+                } else {
+                    // Show settings button if user has made a choice
+                    settingsBtn.classList.remove('hidden');
+                    if (consent === 'accepted') {
+                        loadGoogleAnalytics();
+                    }
+                }
+            }
+
+            // Load Google Analytics
+            function loadGoogleAnalytics() {
+                // Create and append gtag script
+                const script = document.createElement('script');
+                script.async = true;
+                script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+                document.head.appendChild(script);
+
+                // Initialize gtag
+                window.dataLayer = window.dataLayer || [];
+                function gtag() { dataLayer.push(arguments); }
+                gtag('js', new Date());
+                gtag('config', GA_MEASUREMENT_ID);
+            }
+
+            // Show banner
+            function showBanner() {
+                banner.classList.add('show');
+            }
+
+            // Hide banner
+            function hideBanner() {
+                banner.classList.remove('show');
+                // Show settings button after hiding banner
+                setTimeout(() => {
+                    settingsBtn.classList.remove('hidden');
+                }, 400);
+            }
+
+            // Accept all cookies
+            function acceptAll() {
+                localStorage.setItem(CONSENT_KEY, 'accepted');
+                loadGoogleAnalytics();
+                hideBanner();
+            }
+
+            // Reject analytics cookies
+            function rejectAll() {
+                localStorage.setItem(CONSENT_KEY, 'rejected');
+                hideBanner();
+            }
+
+            // Essential only (same as reject for analytics)
+            function essentialOnly() {
+                localStorage.setItem(CONSENT_KEY, 'essential');
+                hideBanner();
+            }
+
+            // Reopen settings
+            function reopenSettings() {
+                settingsBtn.classList.add('hidden');
+                showBanner();
+            }
+
+            // Event listeners
+            document.getElementById('cookie-accept').addEventListener('click', acceptAll);
+            document.getElementById('cookie-reject').addEventListener('click', rejectAll);
+            document.getElementById('cookie-essential').addEventListener('click', essentialOnly);
+            settingsBtn.addEventListener('click', reopenSettings);
+
+            // Initialize
+            checkConsent();
+        })();
+    </script>
 </body>
 
 </html>
